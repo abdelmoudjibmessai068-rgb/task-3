@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSA Encryption System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RSA Encryption System</h1>
+            <p>Secure text encryption without external libraries</p>
+        </header>
+
+        <main>
+            <!-- Setup & Keys Section -->
+            <section class="glass-panel">
+                <h2>1. Key Generation</h2>
+                <div class="input-group-row">
+                    <div class="input-group">
+                        <label for="primeP">Prime Number p:</label>
+                        <input type="number" id="primeP" placeholder="e.g., 61">
+                    </div>
+                    <div class="input-group">
+                        <label for="primeQ">Prime Number q:</label>
+                        <input type="number" id="primeQ" placeholder="e.g., 53">
+                    </div>
+                </div>
+                <button id="btnGenerateKeys" class="btn-primary">Calculate Keys</button>
+
+                <div class="results-grid">
+                    <div class="result-box">
+                        <span>n (Modulus)</span>
+                        <div id="outN" class="output-val">-</div>
+                    </div>
+                    <div class="result-box">
+                        <span>Φ (Totient)</span>
+                        <div id="outPhi" class="output-val">-</div>
+                    </div>
+                    <div class="result-box">
+                        <span>e (Public Exponent)</span>
+                        <div id="outE" class="output-val">-</div>
+                    </div>
+                    <div class="result-box">
+                        <span>d (Private Exponent)</span>
+                        <div id="outD" class="output-val">-</div>
+                    </div>
+                </div>
+                <div class="keys-display">
+                    <div><strong>Public Key:</strong> <span id="outPubKey">-</span></div>
+                    <div><strong>Private Key:</strong> <span id="outPrivKey">-</span></div>
+                </div>
+            </section>
+
+            <!-- Encryption Section -->
+            <section class="glass-panel">
+                <h2>2. Encryption</h2>
+                <div class="input-group">
+                    <label for="plainText">Initial Text x:</label>
+                    <textarea id="plainText" rows="3" placeholder="Enter text to encrypt..."></textarea>
+                </div>
+                <button id="btnEncrypt" class="btn-primary">Encrypt</button>
+                
+                <div class="input-group mt-3">
+                    <label>Encrypted Text (Cipher):</label>
+                    <textarea id="cipherText" rows="3" readonly></textarea>
+                </div>
+                
+                <div class="action-row">
+                    <button id="btnSave" class="btn-secondary">Save Encrypted Text to File</button>
+                </div>
+            </section>
+
+            <!-- Decryption Section -->
+            <section class="glass-panel">
+                <h2>3. Decryption & Attack</h2>
+                <p class="help-text">Applies a mathematical attack to factor 'n' into 'p' and 'q', computes Φ and the private key, then decrypts.</p>
+                <div class="action-row" style="margin-top: 0; margin-bottom: 1.5rem;">
+                    <input type="file" id="fileInput" accept=".json" style="display:none">
+                    <button id="btnLoad" class="btn-secondary" onclick="document.getElementById('fileInput').click()">Read File Content</button>
+                    <button id="btnDecrypt" class="btn-primary">Crack & Decrypt</button>
+                </div>
+                
+                <div class="results-grid" style="margin-top: 0; margin-bottom: 1rem;">
+                    <div class="result-box">
+                        <span>Discovered p</span>
+                        <div id="foundP" class="output-val">-</div>
+                    </div>
+                    <div class="result-box">
+                        <span>Discovered q</span>
+                        <div id="foundQ" class="output-val">-</div>
+                    </div>
+                </div>
+                
+                <div class="input-group mt-3">
+                    <label>Decrypted Text:</label>
+                    <textarea id="decryptedText" rows="3" readonly></textarea>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Mathematical operations handled securely using native JavaScript BigInt.</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
